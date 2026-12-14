@@ -4,9 +4,7 @@ from schema import PredictionRequest,PredictionResponse
 import pandas as pd
 from fastapi.middleware.cors import CORSMiddleware
 
-model = joblib.load(
-    r"C:\Code\data science\project\Mental_health\Random_forest_pipeline.joblib"
-)
+model = joblib.load("Random_forest_pipeline.joblib")
 
 
 app = FastAPI()
