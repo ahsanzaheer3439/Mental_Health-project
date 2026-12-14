@@ -1,4 +1,4 @@
-const API_URL = 'http://127.0.0.1:8000/predict';
+const API_URL = 'https://mental-health-project-1-r7ai.onrender.com/predict';
 const $ = id => document.getElementById(id);
 const form = $('form');
 const numeric = ['Avg_Daily_Usage_Hours','Daily_Unlocks','Study_Hours','Physical_Activity_Hours','Sleep_Hours_Per_Night'];
