@@ -1,0 +1,12 @@
+  body { font-family: Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .card { background:#fff; border:1px solid #E2E8F0; border-radius:12px; padding:1.25rem; }
+  .field { display:block; width:100%; margin-top:.35rem; border:1px solid #CBD5E1; border-radius:8px; padding:.55rem .7rem; background:#fff; font-weight:400; }
+  .field:focus { outline:2px solid #0F766E; outline-offset:1px; }
+  label { font-size:.875rem; font-weight:500; }
+
+/* Green theme */
+.theme-bg { background:linear-gradient(160deg,#EEF6F1,#F8FAFC 60%); }
+.card { border-top:3px solid #5FBF8F; }
+.gauge-card { background:#1F4D3D; color:#fff; border-radius:16px; padding:1.5rem; text-align:center; }
+.score-num { font:700 3.5rem ui-monospace, monospace; }
+.status { margin-top:.5rem; font:italic 600 1rem Georgia, serif; color:#ffffffcc; }

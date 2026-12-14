@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Digital Wellness Predictor</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-bg text-slate-800">
+<div class="max-w-6xl mx-auto p-4 md:p-8">
+  <header class="mb-6">
+    <h1 class="text-2xl md:text-3xl font-bold text-[#1F4D3D]">Student Digital Wellness</h1>
+    <p class="text-slate-500 mt-1">Enter a typical day to predict a mental health score.</p>
+  </header>
+
+  <main class="grid lg:grid-cols-5 gap-6 items-start">
+    <form id="form" class="lg:col-span-3 space-y-4">
+      <section class="card">
+        <h2 class="font-semibold mb-3">About you</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label>Gender<select name="Gender" class="field"><option>Female</option><option>Male</option><option>Other</option></select></label>
+          <label>Country<input name="Country" class="field" list="countries" required minlength="2" maxlength="60" value="Pakistan"></label>
+          <label class="sm:col-span-2">Academic level<select name="Academic_Level" class="field"><option>High School</option><option selected>Undergraduate</option><option>Graduate</option></select></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="font-semibold mb-3">Digital habits</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label>Most used platform<input name="Most_Used_Platform" class="field" list="platforms" required minlength="2" maxlength="40" value="Instagram"></label>
+          <label>Purpose of use<input name="Purpose_Of_Use" class="field" list="purposes" required minlength="2" maxlength="50" value="Entertainment"></label>
+          <label>Daily usage (hours)<input name="Avg_Daily_Usage_Hours" type="number" class="field" min="0" max="24" step="0.1" value="5.0" required></label>
+          <label>Daily phone unlocks<input name="Daily_Unlocks" type="number" class="field" min="0" max="1000" step="1" value="170" required></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="font-semibold mb-3">Daily routine</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label>Study (hours)<input name="Study_Hours" type="number" class="field" min="0" max="24" step="0.1" value="3.0" required></label>
+          <label>Physical activity (hours)<input name="Physical_Activity_Hours" type="number" class="field" min="0" max="24" step="0.1" value="1.8" required></label>
+          <label>Sleep per night (hours)<input name="Sleep_Hours_Per_Night" type="number" class="field" min="0" max="24" step="0.1" value="6.6" required></label>
+          <label>Stress level<select name="Stress_Level" class="field"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+        </div>
+      </section>
+
+      <button id="btn" class="w-full bg-[#1F4D3D] hover:bg-[#2B6651] disabled:opacity-60 text-white font-semibold rounded-lg py-3">Predict score</button>
+
+      <datalist id="countries"><option>India</option><option>USA</option><option>Canada</option><option>Australia</option><option>UK</option><option>Germany</option><option>Mexico</option><option>Turkey</option><option>Pakistan</option></datalist>
+      <datalist id="platforms"><option>Instagram</option><option>YouTube</option><option>Facebook</option><option>Snapchat</option><option>LinkedIn</option><option>WeChat</option></datalist>
+      <datalist id="purposes"><option>Entertainment</option><option>Education</option><option>Networking</option></datalist>
+    </form>
+
+    <aside class="lg:col-span-2 lg:sticky lg:top-6 space-y-4" aria-live="polite">
+      <div class="gauge-card">
+        <h2 class="font-semibold">Predicted score</h2>
+        <svg viewBox="0 0 200 115" class="w-full max-w-xs mx-auto" aria-hidden="true">
+          <defs><linearGradient id="grad" gradientUnits="userSpaceOnUse" x1="30" x2="170">
+            <stop offset="0" stop-color="#E5534B"/><stop offset=".5" stop-color="#E8B84A"/><stop offset="1" stop-color="#5FBF8F"/>
+          </linearGradient></defs>
+          <path d="M14 100H21M32 50L38 54M57 25L61 32M100 14V21M143 25L139 32M168 50L162 54M186 100H179" stroke="#ffffff66" stroke-width="1.5"/>
+          <path d="M30 100A70 70 0 0 1 170 100" fill="none" stroke="#ffffff1f" stroke-width="10" stroke-linecap="round"/>
+          <path id="arc" d="M30 100A70 70 0 0 1 170 100" fill="none" stroke="url(#grad)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" opacity="0"/>
+          <line id="needle" x1="100" y1="100" x2="48" y2="100" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="5" fill="#fff"/>
+        </svg>
+        <p class="mt-2"><span id="score" class="score-num">–</span><span class="text-white/50"> /10</span></p>
+        <p id="status" class="status">Fill in the form and select Predict score.</p>
+      </div>
+      <div class="card">
+        <h2 class="font-semibold mb-2">Your habits and the typical student</h2>
+        <ul id="insights" class="text-sm space-y-2 text-slate-500"><li>Appears after a prediction.</li></ul>
+      </div>
+      <p class="text-xs text-slate-400">A model estimate for a course project, not a diagnosis. If you're struggling, talk to a counsellor or doctor.</p>
+    </aside>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
